@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier étudiant — USAT Student Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'usat-navy': '#232060',
+        'usat-green': '#39b54a',
+        'usat-bg': '#F4F6FB',
+        'success': '#006E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#C8FFC1',
+        'on-success-container': '#002205',
+        'warning': '#86512D',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBC7',
+        'on-warning-container': '#311300',
+        'light-primary': '#232060',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2DFFF',
+        'light-on-primary-container': '#141052',
+        'light-secondary': '#006E20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C8FFC1',
+        'light-on-secondary-container': '#002205',
+        'light-tertiary': '#270E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBC7',
+        'light-on-tertiary-container': '#4F2504',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6FB',
+        'light-on-background': '#181C20',
+        'light-surface': '#F4F6FB',
+        'light-surface-dim': '#D8DADF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F6',
+        'light-surface-container': '#E6E8ED',
+        'light-surface-container-high': '#E0E2E7',
+        'light-surface-container-highest': '#D8DADF',
+        'light-on-surface': '#181C20',
+        'light-surface-variant': '#E4E1EE',
+        'light-on-surface-variant': '#474650',
+        'light-outline': '#787681',
+        'light-outline-variant': '#C8C5D1',
+        'light-inverse-surface': '#2D3135',
+        'light-inverse-on-surface': '#EFF1F6',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#2A2868',
+        'dark-primary-container': '#232060',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-secondary': '#66DF6E',
+        'dark-on-secondary': '#00390C',
+        'dark-secondary-container': '#005316',
+        'dark-on-secondary-container': '#C8FFC1',
+        'dark-tertiary': '#FDB78A',
+        'dark-on-tertiary': '#4F2504',
+        'dark-tertiary-container': '#6A3B18',
+        'dark-on-tertiary-container': '#FFDBC7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101417',
+        'dark-on-background': '#E0E2E7',
+        'dark-surface': '#101417',
+        'dark-surface-dim': '#101417',
+        'dark-surface-bright': '#36393D',
+        'dark-surface-container-lowest': '#0B0F12',
+        'dark-surface-container-low': '#181C20',
+        'dark-surface-container': '#1C2024',
+        'dark-surface-container-high': '#272A2E',
+        'dark-surface-container-highest': '#323539',
+        'dark-on-surface': '#E0E2E7',
+        'dark-surface-variant': '#474650',
+        'dark-on-surface-variant': '#C8C5D1',
+        'dark-outline': '#918F9B',
+        'dark-outline-variant': '#474650',
+        'dark-inverse-surface': '#E0E2E7',
+        'dark-inverse-on-surface': '#2D3135',
+        'dark-inverse-primary': '#595799',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }</style>
+</head>
+<body data-page="fiche" class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (Desktop) — Identical Shell -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3 pb-4 border-b border-light-outline-variant">
+          <img src="logo-usat.png" alt="Logo USAT" class="h-10 w-auto object-contain">
+        </div>
+
+        <nav aria-label="Navigation principale" class="flex flex-col gap-1.5">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="recherche.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Recherche</span>
+          </a>
+          <a href="etudiants.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Étudiants</span>
+          </a>
+          <a href="utilisateurs.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Utilisateurs</span>
+          </a>
+          <a href="journal.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Journal</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-1.5">
+        <div class="inline-flex items-center gap-2 text-light-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Année 2026–2027</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Session académique ouverte
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Header with USAT Logo and Logged-in User -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img src="logo-usat.png" alt="Université Internationale des Sciences Agricoles et Technologies — USAT" class="h-9 w-auto object-contain">
+          <div class="h-6 w-px bg-light-outline-variant" aria-hidden="true"></div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+            Dossier étudiant
+          </span>
+        </div>
+
+        <!-- Logged-in User -->
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+              Aminata Diallo
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Directrice de Scolarité
+            </p>
+          </div>
+          <div aria-label="Avatar de Aminata Diallo" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary ring-2 ring-usat-green flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">AD</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Profile Content -->
+      <main class="flex-1 bg-light-background p-8 flex flex-col gap-6 max-w-5xl w-full mx-auto">
+
+        <!-- Back Button -->
+        <div>
+          <a href="recherche.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Retour à la recherche</span>
+          </a>
+        </div>
+
+        <!-- Centered Student Header Card -->
+        <section aria-label="En-tête du dossier étudiant" class="bg-light-surface-container-lowest rounded border border-light-outline-variant p-6 shadow-[0_4px_16px_-2px_rgba(35,32,96,0.06)] flex flex-col items-center text-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQg6ZXqLVKg00wgH11al8o1AKBXXEhpERp9cSM5A68lhsMyoDWlADY4WCTDYH2fM92BOT6HtASBHthbGIOIlgn4hdRavRf4zH16Ht5a2OnOAbJdsZ8KJCCHWShxRpHUTAvHk-axXOM9amNyG5cEdIpunM-KoCG0E0QhWhiwtzG19s3SHB1m_xrUjUkQP4ChDPU-5Oyvcrxlzh7S-nr_UpGbWsyNUjfWm4CavY4awGsT6dUr6EZoFqYtA" alt="Photo de Moussa Koné" class="w-24 h-24 rounded-full object-cover ring-4 ring-usat-green">
+          <div class="flex flex-col items-center gap-1.5">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+              Moussa Koné
+            </h1>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
+                USAT26000456
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container">
+                <span data-design-text-token="label-md" class="font-label text-label-md">UFR Technologies &amp; Génie</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 1: Identité + Parent/Tuteur -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+          <!-- Identité -->
+          <section aria-labelledby="identite-heading" class="h-full bg-light-surface-container-lowest rounded border border-light-outline-variant p-6 shadow-[0_4px_16px_-2px_rgba(35,32,96,0.06)] flex flex-col gap-4">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">badge</span>
+              <h2 id="identite-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                Identité
+              </h2>
+            </header>
+
+            <dl class="grid grid-cols-2 gap-4">
+              <div class="flex flex-col gap-0.5">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Date de naissance</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface tabular-nums">14/05/2004</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sexe</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Masculin</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Téléphone</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+221 77 482 19 30</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ville</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Thiès</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Parent/Tuteur -->
+          <section aria-labelledby="tuteur-heading" class="h-full bg-light-surface-container-lowest rounded border border-light-outline-variant p-6 shadow-[0_4px_16px_-2px_rgba(35,32,96,0.06)] flex flex-col gap-4">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">family_restroom</span>
+              <h2 id="tuteur-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                Parent / Tuteur
+              </h2>
+            </header>
+
+            <dl class="grid grid-cols-2 gap-4">
+              <div class="flex flex-col gap-0.5">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nom complet</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Ibrahima Koné</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lien de parenté</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Père</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Téléphone</dt>
+                <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">+221 77 310 45 12</dd>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Profession</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Ingénieur agronome</dd>
+              </div>
+            </dl>
+          </section>
+
+        </div>
+
+        <!-- Scolarité -->
+        <section aria-labelledby="scolarite-heading" class="bg-light-surface-container-lowest rounded border border-light-outline-variant p-6 shadow-[0_4px_16px_-2px_rgba(35,32,96,0.06)] flex flex-col gap-5">
+          <header class="flex items-center justify-between gap-4 pb-3 border-b border-light-outline-variant">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">school</span>
+              <h2 id="scolarite-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                Scolarité
+              </h2>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Inscrit</span>
+            </span>
+          </header>
+
+          <dl class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Niveau</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">Licence 2</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Année académique</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface tabular-nums">2026-2027</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Date d&#39;inscription</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface tabular-nums">12/09/2026</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Frais de scolarité</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface tabular-nums">650 000 FCFA</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Total payé</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-secondary tabular-nums">450 000 FCFA</dd>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Solde restant</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md font-semibold text-warning tabular-nums">200 000 FCFA</dd>
+            </div>
+          </dl>
+
+          <!-- Green Progress Bar -->
+          <div class="flex flex-col gap-2 pt-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+                Progression du recouvrement
+              </span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">
+                69,2 %
+              </span>
+            </div>
+            <div role="progressbar" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100" aria-label="Progression du paiement des frais de scolarité" class="w-full h-3 rounded-full bg-light-surface-container-low overflow-hidden">
+              <div class="h-full w-[69%] rounded-full bg-usat-green"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 2: Versements + Historique du dossier -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- Versements -->
+          <section aria-labelledby="versements-heading" class="lg:col-span-7 h-full bg-light-surface-container-lowest rounded border border-light-outline-variant p-6 shadow-[0_4px_16px_-2px_rgba(35,32,96,0.06)] flex flex-col gap-4">
+            <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">payments</span>
+                <h2 id="versements-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                  Versements
+                </h2>
+              </div>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-md">+ Enregistrer un versement</span>
+              </button>
+            </header>
+
+            <ul class="divide-y divide-light-outline-variant">
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">
+                    Tranche 2 · Mobile Money
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                    05/11/2026 · Réf. PAY-2026-8841
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                    200 000 FCFA
+                  </span>
+                  <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span>
+                    <span data-design-text-token="label-md">Reçu</span>
+                  </button>
+                </div>
+              </li>
+
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">
+                    Tranche 1 · Virement bancaire
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                    12/09/2026 · Réf. PAY-2026-4102
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                    250 000 FCFA
+                  </span>
+                  <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span>
+                    <span data-design-text-token="label-md">Reçu</span>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Historique du dossier -->
+          <section aria-labelledby="historique-heading" class="lg:col-span-5 h-full bg-light-surface-container-lowest rounded border border-light-outline-variant p-6 shadow-[0_4px_16px_-2px_rgba(35,32,96,0.06)] flex flex-col gap-4">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">timeline</span>
+              <h2 id="historique-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+                Historique du dossier
+              </h2>
+            </header>
+
+            <ol class="flex flex-col gap-4">
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-usat-green mt-1.5 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">
+                    Versement de 200 000 FCFA validé
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                    05/11/2026 à 10:15 · Par Aminata Diallo
+                  </span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary mt-1.5 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">
+                    Carte d&#39;étudiant imprimée et remise
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                    14/09/2026 à 16:30 · Par Service Scolarité
+                  </span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline mt-1.5 shrink-0" aria-hidden="true"></span>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface">
+                    Inscription en Licence 2 confirmée
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                    12/09/2026 à 09:05 · Par Aminata Diallo
+                  </span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+        </div>
+
+        <!-- Bottom Action Buttons -->
+        <footer class="pt-2 flex flex-wrap items-center justify-end gap-3">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-lg">Modifier</span>
+          </button>
+
+          <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-error text-light-on-error font-label text-label-lg hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">archive</span>
+            <span data-design-text-token="label-lg">Archiver</span>
+          </button>
+        </footer>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+<script src="app.js" defer></script>
+</body></html>

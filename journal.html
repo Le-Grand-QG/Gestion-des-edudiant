@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal de sécurité — USAT Student Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'usat-navy': '#232060',
+        'usat-green': '#39b54a',
+        'usat-bg': '#F4F6FB',
+        'success': '#006E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#C8FFC1',
+        'on-success-container': '#002205',
+        'warning': '#86512D',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBC7',
+        'on-warning-container': '#311300',
+        'light-primary': '#232060',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2DFFF',
+        'light-on-primary-container': '#141052',
+        'light-secondary': '#006E20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C8FFC1',
+        'light-on-secondary-container': '#002205',
+        'light-tertiary': '#270E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBC7',
+        'light-on-tertiary-container': '#4F2504',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6FB',
+        'light-on-background': '#181C20',
+        'light-surface': '#F4F6FB',
+        'light-surface-dim': '#D8DADF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F6',
+        'light-surface-container': '#E6E8ED',
+        'light-surface-container-high': '#E0E2E7',
+        'light-surface-container-highest': '#D8DADF',
+        'light-on-surface': '#181C20',
+        'light-surface-variant': '#E4E1EE',
+        'light-on-surface-variant': '#474650',
+        'light-outline': '#787681',
+        'light-outline-variant': '#C8C5D1',
+        'light-inverse-surface': '#2D3135',
+        'light-inverse-on-surface': '#EFF1F6',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#2A2868',
+        'dark-primary-container': '#232060',
+        'dark-on-primary-container': '#E2DFFF',
+        'dark-secondary': '#66DF6E',
+        'dark-on-secondary': '#00390C',
+        'dark-secondary-container': '#005316',
+        'dark-on-secondary-container': '#C8FFC1',
+        'dark-tertiary': '#FDB78A',
+        'dark-on-tertiary': '#4F2504',
+        'dark-tertiary-container': '#6A3B18',
+        'dark-on-tertiary-container': '#FFDBC7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101417',
+        'dark-on-background': '#E0E2E7',
+        'dark-surface': '#101417',
+        'dark-surface-dim': '#101417',
+        'dark-surface-bright': '#36393D',
+        'dark-surface-container-lowest': '#0B0F12',
+        'dark-surface-container-low': '#181C20',
+        'dark-surface-container': '#1C2024',
+        'dark-surface-container-high': '#272A2E',
+        'dark-surface-container-highest': '#323539',
+        'dark-on-surface': '#E0E2E7',
+        'dark-surface-variant': '#474650',
+        'dark-on-surface-variant': '#C8C5D1',
+        'dark-outline': '#918F9B',
+        'dark-outline-variant': '#474650',
+        'dark-inverse-surface': '#E0E2E7',
+        'dark-inverse-on-surface': '#2D3135',
+        'dark-inverse-primary': '#595799',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }</style>
+</head>
+<body data-page="journal" class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (Desktop) — Identical Shell -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3 pb-4 border-b border-light-outline-variant">
+          <img src="logo-usat.png" alt="Logo USAT" class="h-10 w-auto object-contain">
+        </div>
+
+        <nav aria-label="Navigation principale" class="flex flex-col gap-1.5">
+          <a href="dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="recherche.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Recherche</span>
+          </a>
+          <a href="etudiants.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Étudiants</span>
+          </a>
+          <a href="utilisateurs.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Utilisateurs</span>
+          </a>
+          <a href="journal.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Journal</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-1.5">
+        <div class="inline-flex items-center gap-2 text-light-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Année 2026–2027</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Session académique ouverte
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Top Header with USAT Logo and Logged-in User -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img src="logo-usat.png" alt="Université Internationale des Sciences Agricoles et Technologies — USAT" class="h-9 w-auto object-contain">
+          <div class="h-6 w-px bg-light-outline-variant" aria-hidden="true"></div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">
+            Journal de sécurité
+          </span>
+        </div>
+
+        <!-- Logged-in User -->
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+              Aminata Diallo
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Directrice de Scolarité
+            </p>
+          </div>
+          <div aria-label="Avatar de Aminata Diallo" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary ring-2 ring-usat-green flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">AD</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Security Log Content -->
+      <main class="flex-1 bg-light-background p-8 flex flex-col gap-6">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+            Journal des activités et de sécurité
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Historique chronologique des connexions et opérations effectuées sur les dossiers étudiants.
+          </p>
+        </div>
+
+        <!-- Top Filters: User Dropdown, Date Picker -->
+        <section aria-label="Filtres du journal" class="bg-light-surface-container-lowest rounded border border-light-outline-variant p-4 shadow-[0_4px_16px_-2px_rgba(35,32,96,0.06)] flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+                Utilisateur
+              </span>
+              <select id="log-user-filter" aria-label="Filtrer par utilisateur" class="rounded border border-light-outline-variant bg-light-background px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <option value>Tous les utilisateurs</option>
+                <option value="Aminata Diallo">Aminata Diallo</option>
+                <option value="Koffi Mensah">Koffi Mensah</option>
+                <option value="Salimata Bamba">Salimata Bamba</option>
+              </select>
+            </label>
+
+            <label class="flex items-center gap-2.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+                Date
+              </span>
+              <input id="log-date-filter" type="date" aria-label="Filtrer par date" class="rounded border border-light-outline-variant bg-light-background px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </label>
+          </div>
+
+          <span id="log-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            5 entrées récentes (ordre décroissant)
+          </span>
+        </section>
+
+        <!-- Security Log Table (Scrollable on Mobile) -->
+        <section aria-label="Tableau des journaux de sécurité" class="bg-light-surface-container-lowest rounded border border-light-outline-variant shadow-[0_4px_16px_-2px_rgba(35,32,96,0.06)] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[720px]">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-3.5 text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Date et heure</span>
+                  </th>
+                  <th scope="col" class="px-5 py-3.5 text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Utilisateur</span>
+                  </th>
+                  <th scope="col" class="px-5 py-3.5 text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Action</span>
+                  </th>
+                  <th scope="col" class="px-5 py-3.5 text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Dossier concerné</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <!-- Entry 1: Connexion (Newest) -->
+                <tr class="log-row hover:bg-light-background transition-colors duration-state-change" data-user="Aminata Diallo" data-date="2026-12-04">
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      04/12/2026 · 15:40
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Aminata Diallo
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm whitespace-nowrap bg-light-primary-container text-light-on-primary-container">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Connexion</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                      Portail USAT · Réseau interne
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Entry 2: Versement -->
+                <tr class="log-row hover:bg-light-background transition-colors duration-state-change" data-user="Salimata Bamba" data-date="2026-12-04">
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      04/12/2026 · 14:22
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Salimata Bamba
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm whitespace-nowrap bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Versement</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Moussa Koné (<span class="font-mono text-mono-md text-light-primary">USAT26000456</span>)
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Entry 3: Modification -->
+                <tr class="log-row hover:bg-light-background transition-colors duration-state-change" data-user="Koffi Mensah" data-date="2026-12-04">
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      04/12/2026 · 11:50
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Koffi Mensah
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm whitespace-nowrap bg-warning-container text-on-warning-container">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Modification</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Fatou Ndiaye (<span class="font-mono text-mono-md text-light-primary">USAT26000789</span>)
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Entry 4: Ajout -->
+                <tr class="log-row hover:bg-light-background transition-colors duration-state-change" data-user="Koffi Mensah" data-date="2026-12-03">
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      03/12/2026 · 16:15
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Koffi Mensah
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm whitespace-nowrap bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Ajout</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Mariam Traoré (<span class="font-mono text-mono-md text-light-primary">USAT26001052</span>)
+                    </span>
+                  </td>
+                </tr>
+
+                <!-- Entry 5: Archivage -->
+                <tr class="log-row hover:bg-light-background transition-colors duration-state-change" data-user="Aminata Diallo" data-date="2026-12-02">
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      02/12/2026 · 09:30
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Aminata Diallo
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm whitespace-nowrap bg-light-error-container text-light-on-error-container">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Archivage</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                      Oumar Diop (<span class="font-mono text-mono-md text-light-primary">USAT25000811</span>)
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  
+
+
+<script src="app.js" defer></script>
+</body></html>
